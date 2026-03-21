@@ -1,0 +1,37 @@
+<%= form_with(model: livro) do |form| %>
+  <% if livro.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(livro.errors.count, "erro") %> impediram o salvamento do livro:</h2>
+
+      <ul>
+        <% livro.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :titulo, "Título do livro", style: "display: block" %>
+    <%= form.text_field :titulo %>
+  </div>
+
+  <div>
+    <%= form.label :autor, "Autor do livro", style: "display: block" %>
+    <%= form.text_field :autor %>
+  </div>
+
+  <div>
+    <%= form.label :nota, "Nota (0 a 10)", style: "display: block" %>
+    <%= form.number_field :nota, in: 0..10 %>
+  </div>
+
+  <div>
+    <%= form.label :descricao, "Descrição do livro", style: "display: block" %>
+    <%= form.textarea :descricao %>
+  </div>
+
+  <div>
+    <%= form.submit "Salvar livro" %>
+  </div>
+<% end %>
